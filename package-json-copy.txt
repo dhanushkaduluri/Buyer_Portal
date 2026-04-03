@@ -1,0 +1,74 @@
+{
+  "name": "zbuyerportaldirectreq-srv",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@sap-cloud-sdk/http-client": "^3.14.0",
+    "@sap-cloud-sdk/util": "^3.14.0",
+    "@sap/cds": "^7.9.0",
+    "@sap/cds-hana": "^2",
+    "@sap/xssec": "^3.6.1",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^1",
+    "@sap/cds-dk": "^7"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "cds": {
+    "requires": {
+      "OP_API_PRODUCT_SRV_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/OP_API_PRODUCT_SRV_0001",
+        "credentials": {
+          "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_PRODUCT_SRV",
+          "headers": {
+            "APIKey": "GDYcjVEaFX3aXOvLUStSYkIa8yJn8E6H"
+          }
+        }
+      },
+      "API_PURCHASEREQ_PROCESS_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_PURCHASEREQ_PROCESS_SRV",
+        "credentials": {
+          "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_PURCHASEREQ_PROCESS_SRV",
+          "headers": {
+            "APIKey": "GDYcjVEaFX3aXOvLUStSYkIa8yJn8E6H"
+          }
+        }
+      },
+      "spa_api": {
+        "kind": "rest",
+        "credentials": {
+          "destination": "spa_process_destination"
+        }
+      },
+      "[production]": {
+        "db": "hana",
+        "auth": "xsuaa"
+      },
+      "auth": {
+        "kind": "basic",
+        "users": {
+          "admin": {
+            "password": "admin",
+            "roles": [
+              "Admin"
+            ]
+          },
+          "user": {
+            "password": "user",
+            "roles": [
+              "User"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+@baseUrl = http://localhost:4004/odata/v4/request
+
+
+
+POST http://localhost:44561/odata/v4/request/RequestHeader/063c65c0-82e3-4142-8095-2c6c5fb11054/_Items
+Content-Type: application/json
+
+{}
+
+###
+
+
+POST http://localhost:44561/odata/v4/request/RequestHeader
+Content-Type: application/json
+
+{
+    "RequestDesc": "active?"
+}
+
+###
+
+DELETE http://localhost:44561/odata/v4/request/RequestHeader/3889b5e6-740d-4cff-87c3-c15b1a87ae0a/_Items/60048dc6-6179-46e9-9484-60daf6da5325
+Content-Type: application/json
+
+###
+
+GET http://localhost:44561/odata/v4/request/RequestItem?$orderby=createdAt asc
+Content-Type: application/json
+
+
+###
+
+GET http://localhost:44561/odata/v4/request/RequestHeader?$orderby=createdAt asc
+Content-Type: application/json
+
+###
+PUT {{baseUrl}}/ExcelUpload/excel
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+{
+
+}
+
+###
+PATCH http://localhost:44561/odata/v4/request/RequestHeader/7990f6ce-4e46-464e-b79e-cc861f5300c0
+
+{"IsActiveEntity": "true"}
+
+
+@requestId = 2aea85b9-a97f-4508-87dd-1efe86fcf29d
+###
+POST {{baseUrl}}/RequestHeader(ID={{requestId}},IsActiveEntity=true)/buyer.portal.direct.request.draftEdit
+Authorization: Basic admin:admin
+Content-Type: application/json
+
+{
+}
+###
+PATCH {{baseUrl}}/RequestHeader(ID={{requestId}},IsActiveEntity=false)
+Authorization: Basic admin:admin
+Content-Type: application/json
+
+{
+   "StatusCode_Code": "R"
+}
+###
+POST {{baseUrl}}/RequestHeader(ID={{requestId}},IsActiveEntity=false)/buyer.portal.direct.request.draftActivate
+Authorization: Basic admin:admin
+Content-Type: application/json
+
+{
+}
+
+###
+
+GET {{baseUrl}}/RequestHeader(ID={{requestId}},IsActiveEntity=true)/changes?$search=StatusCode
+Authorization: Basic admin:admin
+
+###
+PATCH {{baseUrl}}/RequestHeader(ID={{requestId}},IsActiveEntity=false)/_Items(ID=2aea85b9-a97f-4508-87dd-1efe86fcf29f,IsActiveEntity=true)
+Authorization: Basic admin:admin
+Content-Type: application/json
+
+{
+        "Quantity": 20
+}

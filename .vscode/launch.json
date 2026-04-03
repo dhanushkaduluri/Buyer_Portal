@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "command": "cds watch",
+      "name": "cds watch",
+      "request": "launch",
+      "type": "node-terminal"
+    },
+    {
+      "command": "cds watch --profile sqlite",
+      "name": "cds watch SQLITE",
+      "request": "launch",
+      "type": "node-terminal"
+    },
+    {
+      "command": "cds watch --profile hybrid",
+      "name": "cds watch HYBRID",
+      "request": "launch",
+      "type": "node-terminal"
+    },
+    {
+      "name": "Attach to a Cloud Foundry Instance on Port 9229",
+      "port": 9229,
+      "request": "attach",
+      "type": "node",
+      "localRoot": "${workspaceFolder}",
+      "remoteRoot": "/home/vcap/app"
+    },
+    {
+      "name": "Debug remote",
+      "request": "attach",
+      "type": "node",
+      "port": 9229
+    }
+  ]
+}

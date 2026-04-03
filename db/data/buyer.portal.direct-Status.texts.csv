@@ -1,0 +1,5 @@
+locale,Code,name,descr
+de,A,InApproval,In Genehmigung
+de,O,Ordered,Bestellt
+de,R,Rejected,Abgelehnt
+de,S,Saved,Gespeichert
